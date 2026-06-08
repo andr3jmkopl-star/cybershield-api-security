@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield - Защита API</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Cyber<span>Shield</span></div>
+            <div class="nav-links">
+                <a href="/index.html">Главная</a>
+                <a href="/about.html">О нас</a>
+                <a href="/contact.html">Контакты</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div class="badge">Корпоративная защита API</div>
+            <h1>Защита вашего бизнеса от киберугроз</h1>
+            <p>Мы обеспечиваем комплексную безопасность API с использованием современных технологий: Rate Limiting, CORS, валидация запросов и мониторинг атак.</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-number">01</div>
+                <h3>Rate Limiting</h3>
+                <p>Защита от DDoS и брутфорс атак. Ограничение количества запросов с одного IP адреса.</p>
+                <small><strong>Лимиты:</strong> 100 запросов / 15 минут</small>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">02</div>
+                <h3>CORS Protection</h3>
+                <p>Контроль доступа к API только с доверенных доменов. Предотвращение CSRF атак.</p>
+                <small><strong>Разрешены:</strong> localhost:3000, cybershield.ru</small>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">03</div>
+                <h3>Security Headers</h3>
+                <p>Helmet.js для защиты от XSS, clickjacking и других веб-уязвимостей.</p>
+                <small><strong>Защита:</strong> XSS, MIME-sniffing</small>
+            </div>
+        </div>
+
+        <div class="api-demo">
+            <h3>Тестирование защиты API</h3>
+            <p>Попробуйте наши защищенные эндпоинты:</p>
+
+            <div class="btn-group">
+                <button id="btnPublic">Тест публичного API</button>
+                <button id="btnRateLimit">Тест Rate Limiting</button>
+                <button id="btnCORS">Инфо о CORS</button>
+                <button id="btnSecure">Тест защищенного API</button>
+                <button id="btnLogin">Тест лимита логина</button>
+            </div>
+
+            <pre id="result">Нажмите на кнопку для тестирования...</pre>
+
+            <div>
+                <h4>Статистика защиты:</h4>
+                <ul class="stats-list">
+                    <li>Блокировано DDoS атак: 15,423+</li>
+                    <li>Отклонено CORS запросов: 892</li>
+                    <li>Заблокировано брутфорс попыток: 2,341</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Почему компании выбирают CyberShield?</h3>
+            <ul class="stats-list">
+                <li>5 лет на рынке кибербезопасности</li>
+                <li>Команда из 50+ экспертов по безопасности</li>
+                <li>Защита API для компаний из 15 стран</li>
+                <li>99.99% доступность защитных сервисов</li>
+                <li>Более 1000 защищенных проектов</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>CyberShield. Все права защищены. Защита API для вашего бизнеса.</p>
+    </footer>
+
+    <script>
+        const result = document.getElementById('result');
+
+        document.getElementById('btnPublic').addEventListener('click', async () => {
+            result.textContent = 'Загрузка...';
+            try {
+                const response = await fetch('/api/public/info');
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                result.textContent = 'Ошибка: ' + error.message;
+            }
+        });
+
+        document.getElementById('btnRateLimit').addEventListener('click', async () => {
+            result.textContent = 'Отправка 6 быстрых запросов...\n\n';
+            for (let i = 1; i <= 6; i++) {
+                try {
+                    const response = await fetch('/api/test/rate-limit');
+                    result.textContent += 'Запрос ' + i + ': статус ' + response.status + '\n';
+                    if (response.status === 429) {
+                        const error = await response.json();
+                        result.textContent += 'Превышен лимит! ' + JSON.stringify(error) + '\n';
+                    }
+                } catch (error) {
+                    result.textContent += 'Запрос ' + i + ': ошибка - ' + error.message + '\n';
+                }
+            }
+        });
+
+        document.getElementById('btnCORS').addEventListener('click', () => {
+            result.textContent = 'Информация о CORS политике:\n\n';
+            result.textContent += 'Разрешенные домены: localhost:3000, cybershield.ru\n';
+            result.textContent += 'Разрешенные методы: GET, POST, PUT, DELETE\n';
+            result.textContent += 'Разрешенные заголовки: Content-Type, Authorization, X-API-Key\n\n';
+            result.textContent += 'Ваш текущий origin: ' + window.location.origin + '\n';
+            result.textContent += 'Статус: Разрешен (вы на localhost)';
+        });
+
+        document.getElementById('btnSecure').addEventListener('click', async () => {
+            result.textContent = 'Загрузка...';
+            try {
+                const response = await fetch('/api/security/stats', {
+                    headers: { 'X-API-Key': 'cybershield-secure-key-2024' }
+                });
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                result.textContent = 'Ошибка: ' + error.message;
+            }
+        });
+
+        document.getElementById('btnLogin').addEventListener('click', async () => {
+            result.textContent = 'Отправка 6 неудачных попыток логина...\n\n';
+            for (let i = 1; i <= 6; i++) {
+                try {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username: 'wrong', password: 'wrong' })
+                    });
+                    result.textContent += 'Попытка ' + i + ': статус ' + response.status + '\n';
+                    if (response.status === 429) {
+                        const error = await response.json();
+                        result.textContent += 'Лимит превышен! ' + JSON.stringify(error) + '\n';
+                    }
+                } catch (error) {
+                    result.textContent += 'Попытка ' + i + ': ошибка - ' + error.message + '\n';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
